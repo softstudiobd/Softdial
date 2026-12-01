@@ -250,11 +250,11 @@ Requires **JDK 17** and the **Android SDK**.
 <table align="center">
   <tr>
     <td align="center" width="33%">
-      <h3>📡 BRShip</h3>
+      <h3>📡 baresip</h3>
       <sub>Currently used</sub>
     </td>
     <td align="center" width="33%">
-      <h3>🔧 baresip</h3>
+      <h3>🔧 Teluu (PJSIP)</h3>
       <sub>Currently used</sub>
     </td>
     <td align="center" width="33%">
