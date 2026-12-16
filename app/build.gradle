@@ -3,36 +3,64 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// Release signing: values come from Gradle properties only
+// (SOFTDIAL_STORE_FILE / SOFTDIAL_STORE_PASSWORD / SOFTDIAL_KEY_ALIAS /
+// SOFTDIAL_KEY_PASSWORD, e.g. in ~/.gradle/gradle.properties).
+// No password is stored in this source tree. Without all four values the
+// release build is left UNSIGNED — it is never signed with the debug key.
+def pick = { String name ->
+    def v = providers.gradleProperty(name).getOrElse('').trim()
+    return v.isEmpty() ? null : v
+}
+def storeFileName = pick('SOFTDIAL_STORE_FILE')
+def storePassword = pick('SOFTDIAL_STORE_PASSWORD')
+def keyAliasValue = pick('SOFTDIAL_KEY_ALIAS')
+def keyPassword = pick('SOFTDIAL_KEY_PASSWORD')
+def signingReady = storeFileName != null && storePassword != null &&
+        keyAliasValue != null && keyPassword != null
+if (!signingReady) {
+    logger.warn("Soft Dial Basic Lite: signing properties missing -> release build will be UNSIGNED.")
+}
+
 android {
-    namespace 'com.softdial.app'
+    namespace 'com.softstudio.softdialbasiclite'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.softdial.app'
+        applicationId 'com.softstudio.softdialbasiclite'
         minSdk 29
         targetSdk 36
-        versionCode 1
-        versionName '1.0.0'
+        versionCode 18
+        versionName '1.0.18'
+        // The two basic engine AARs ship arm64 native libraries.
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        if (signingReady) {
+            release {
+                def given = new File(storeFileName)
+                storeFile given.isAbsolute() ? given : file(storeFileName)
+                storePassword storePassword
+                keyAlias keyAliasValue
+                keyPassword keyPassword
+            }
+        }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            signingConfig signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (signingReady) {
+                signingConfig signingConfigs.release
+            }
         }
-    }
-
-    lint {
-        checkReleaseBuilds false
-    }
-
-    packaging {
-        jniLibs {
-            useLegacyPackaging = true
-            // Do not run llvm-strip (the NDK's x86 binary cannot run on an ARM phone host).
-            keepDebugSymbols += ['**/*.so']
-            // Linphone and PJSIP both ship the C++ runtime; keep one copy.
-            pickFirsts += ['**/libc++_shared.so']
+        debug {
+            minifyEnabled false
         }
     }
 
@@ -40,20 +68,21 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    packaging {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt',
+                         'META-INF/NOTICE', 'META-INF/NOTICE.txt']
+        }
     }
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.16.0'
-
-    // Server 1: Linphone SDK
-    implementation 'org.linphone:linphone-sdk-android:5.3.105'
-
-    // Server 2: PJSIP / PJSUA2
-    implementation files('libs/pjsua2-release.aar')
+    // No library dependencies at all: plain Android framework APIs only,
+    // plus the two basic engines below.
+    // The only two engines: Server 1 (basic) and Server 2 (basic).
+    implementation files('libs/sdkone-basic.aar')
+    implementation files('libs/servertwo-jain-basic.aar')
 }

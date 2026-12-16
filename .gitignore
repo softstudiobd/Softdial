@@ -1,26 +1,37 @@
-# Build output and caches
-build/
+# Build output
 .gradle/
-.idea/
-*.iml
-captures/
-.externalNativeBuild/
-.cxx/
-
-# Machine-specific and secret files
-local.properties
-*.jks
-*.keystore
-*.pem
-*.p12
-*.key
-google-services.json
-.env
-.env.*
-secrets.properties
-
-# Packaged apps and logs
+build/
+app/build/
+out/
 *.apk
 *.aab
+*.apks
+*.idsig
+*.dex
+*.class
+
+# Local IDE / machine files
+local.properties
+*.iml
+.idea/
+.kotlin/
+.tmp/
+
+# Signing and secrets - never commit
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+.env
+.env.*
+google-services.json
+GoogleService-Info.plist
+
+# Logs and private data
 *.log
-.DS_Store
+logs/
+last_crash*.txt

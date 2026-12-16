@@ -10,8 +10,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://download.linphone.org/maven_repository' }
     }
 }
-rootProject.name = "Soft Dial"
+rootProject.name = "SoftDial Basic Lite"
 include(":app")
