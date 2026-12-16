@@ -148,7 +148,10 @@ Enter your SIP details, type a number and tap once.<br><br>
 Soft Dial supports **two SIP server accounts**,<br>
 configured by you in Settings.<br><br>
 Choose the outgoing server and the transport — **UDP, TCP or TLS** —<br>
-for each account. No server, username or password is built into the app.
+for each account. No server, username or password is built into the app.<br><br>
+
+**Server 1** uses a modified **BareSIP-based** engine.<br>
+**Server 2** uses a modified **JainSIP-based** engine.
 
 </div>
 
@@ -216,11 +219,15 @@ build is unsigned.
 
 <table align="center">
   <tr>
-    <td align="center" width="50%">
-      <h3>📡 baresip</h3>
-      <sub>Modified engine components · BSD 3-Clause</sub>
+    <td align="center" width="33%">
+      <h3>📡 BareSIP</h3>
+      <sub>Server 1 engine base · BSD 3-Clause</sub>
     </td>
-    <td align="center" width="50%">
+    <td align="center" width="33%">
+      <h3>🔧 JainSIP</h3>
+      <sub>Server 2 engine base</sub>
+    </td>
+    <td align="center" width="33%">
       <h3>✨ Soft Studio BD</h3>
       <sub>App development · MIT licensed source</sub>
     </td>
