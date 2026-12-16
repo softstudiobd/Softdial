@@ -19,20 +19,20 @@ def keyPassword = pick('SOFTDIAL_KEY_PASSWORD')
 def signingReady = storeFileName != null && storePassword != null &&
         keyAliasValue != null && keyPassword != null
 if (!signingReady) {
-    logger.warn("Soft Dial Basic Lite: signing properties missing -> release build will be UNSIGNED.")
+    logger.warn("Soft Dial: signing properties missing -> release build will be UNSIGNED.")
 }
 
 android {
-    namespace 'com.softstudio.softdialbasiclite'
+    namespace 'com.softstudio.softdial'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.softstudio.softdialbasiclite'
+        applicationId 'com.softstudio.softdial'
         minSdk 29
         targetSdk 36
         versionCode 18
         versionName '1.0.18'
-        // The two basic engine AARs ship arm64 native libraries.
+        // The two engine AARs ship arm64 native libraries.
         ndk {
             abiFilters 'arm64-v8a'
         }
@@ -81,8 +81,8 @@ android {
 
 dependencies {
     // No library dependencies at all: plain Android framework APIs only,
-    // plus the two basic engines below.
-    // The only two engines: Server 1 (basic) and Server 2 (basic).
-    implementation files('libs/sdkone-basic.aar')
-    implementation files('libs/servertwo-jain-basic.aar')
+    // plus the two engines below.
+    // The only two engines: Server 1 (BareSIP-based) and Server 2 (JainSIP-based).
+    implementation files('libs/server1-baresip.aar')
+    implementation files('libs/server2-jainsip.aar')
 }

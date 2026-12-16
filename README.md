@@ -165,7 +165,7 @@ for each account. No server, username or password is built into the app.<br><br>
 
 **Version 1.0.18** (`versionCode 18`)<br>
 Android **10 or newer** · `arm64-v8a`<br>
-Package: `com.softstudio.softdialbasiclite`
+Package: `com.softstudio.softdial`
 
 </div>
 

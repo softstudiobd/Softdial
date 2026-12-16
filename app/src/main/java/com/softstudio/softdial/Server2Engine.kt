@@ -1,4 +1,4 @@
-package com.softstudio.softdialbasiclite
+package com.softstudio.softdial
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.random.Random
 
 /**
- * Server 2: the basic Jain SIP engine. Signalling and codecs live in
+ * Server 2: the JainSIP-based Server 2 engine. Signalling and codecs live in
  * the engine (fixed offer order Opus, G.722, G.711); the app supplies
  * microphone/speaker PCM and owns audio mode, focus and routing.
  *

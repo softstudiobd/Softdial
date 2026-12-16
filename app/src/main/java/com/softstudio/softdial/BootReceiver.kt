@@ -1,4 +1,4 @@
-package com.softstudio.softdialbasiclite
+package com.softstudio.softdial
 
 import android.content.BroadcastReceiver
 import android.content.Context

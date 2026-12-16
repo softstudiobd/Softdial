@@ -1,4 +1,4 @@
-package com.softstudio.softdialbasiclite
+package com.softstudio.softdial
 
 import android.content.Context
 import android.util.Log
@@ -17,7 +17,7 @@ import com.softstudio.serverone.android.SdkOneAndroid
 import java.util.concurrent.Executors
 
 /**
- * Server 1: the basic SDK 1 engine. It handles its own microphone,
+ * Server 1: the BareSIP-based Server 1 engine. It handles its own microphone,
  * speaker and audio routing; the app only drives account and call.
  * Codec order is fixed: Opus, G.722, G.711 (PCMA then PCMU).
  */

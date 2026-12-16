@@ -1,4 +1,4 @@
-package com.softstudio.softdialbasiclite
+package com.softstudio.softdial
 
 import android.Manifest
 import android.app.Activity
@@ -106,7 +106,7 @@ class MainActivity : Activity() {
         pages["Contacts"] = buildContactsPage()
         pages["Settings"] = buildSettingsPage()
         showTab("Dial")
-        requestBasicPermissions()
+        requestAppPermissions()
     }
 
     override fun onStart() {
@@ -489,7 +489,7 @@ class MainActivity : Activity() {
         column.addView(label("About", 17f, bold = true).apply {
             setPadding(0, dp(20), 0, dp(4))
         })
-        column.addView(label("Soft Dial 1.0.18\nBasic SIP voice calls on two servers.", 14f))
+        column.addView(label("Soft Dial 1.0.18\nSIP voice calls on two servers.", 14f))
         return ScrollView(this).apply { addView(column) }
     }
 
@@ -546,7 +546,7 @@ class MainActivity : Activity() {
     private fun hasPermission(permission: String): Boolean =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
-    private fun requestBasicPermissions() {
+    private fun requestAppPermissions() {
         val wanted = mutableListOf<String>()
         if (!hasPermission(Manifest.permission.RECORD_AUDIO)) {
             wanted.add(Manifest.permission.RECORD_AUDIO)

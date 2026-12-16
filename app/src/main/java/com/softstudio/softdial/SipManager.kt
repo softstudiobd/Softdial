@@ -1,4 +1,4 @@
-package com.softstudio.softdialbasiclite
+package com.softstudio.softdial
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -48,7 +48,7 @@ interface EngineEvents {
     fun onEnded(server: Int, token: Long)
 }
 
-/** The small surface both basic engines implement. */
+/** The small surface both engines implement. */
 interface SipEngine {
     val server: Int
     fun start(context: Context, accountSettings: AccountSettings, events: EngineEvents)

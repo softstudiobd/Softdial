@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Only the permissions a basic SIP voice app needs. -->
+    <!-- Only the permissions a SIP voice app needs. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -17,7 +17,7 @@
     <uses-permission android:name="android.permission.VIBRATE" />
 
     <!-- The Server 1 engine AAR also declares call-integration components
-         and two permissions this basic app does not use. They are removed
+         and two permissions this app does not use. They are removed
          from the merged manifest here, so they do not exist in the APK.
          (Naming them is unavoidable: a removal entry must name its target.
          The engine's own phoneCall foreground service Wd8k is kept; this
