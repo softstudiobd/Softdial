@@ -39,4 +39,12 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
+## JainSIP
+
+The Server 2 binary engine library includes JainSIP-based components, with
+modifications by Soft Studio BD. The NIST Jain SIP reference implementation
+is in the public domain, and the JAIN SIP API (`javax.sip`) is distributed
+under the Apache License 2.0. Their respective notices and license terms
+remain with their owners.
+
 Other bundled open-source components remain under their respective licenses.
